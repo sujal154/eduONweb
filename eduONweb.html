@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>eduONweb — Learn Without Limits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="eduONweb.css">
+</head>
+<body>
+
+<!-- ============ NOTICE BAR ============ -->
+<div class="notice-bar">
+  <p>📌 New batch alert — Data Science with Python starts Monday. <a href="#courses">Reserve a seat →</a></p>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="header">
+  <div class="container header-inner">
+    <a href="#top" class="logo">
+      <span class="logo-mark">edu<span class="logo-accent">ON</span>web</span>
+      <span class="logo-tab">学</span>
+    </a>
+
+    <nav class="main-nav" id="main-nav">
+      <a href="#categories">Subjects</a>
+      <a href="#courses">Courses</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#instructors">Instructors</a>
+      <a href="#testimonials">Reviews</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="searchToggle" aria-label="Search courses">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <button class="icon-btn cart-btn" id="cartToggle" aria-label="Cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <a href="#" class="btn btn-ghost desktop-only">Log in</a>
+      <a href="#" class="btn btn-primary desktop-only">Sign up</a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- search overlay -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="container search-inner">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="globalSearch" placeholder="Search for &quot;UI design&quot;, &quot;Python&quot;, &quot;public speaking&quot;…" autocomplete="off">
+      <button class="icon-btn" id="searchClose" aria-label="Close search">✕</button>
+    </div>
+    <div class="container search-results" id="searchResults"></div>
+  </div>
+</header>
+
+<!-- mobile nav drawer -->
+<div class="mobile-drawer" id="mobileDrawer">
+  <a href="#categories">Subjects</a>
+  <a href="#courses">Courses</a>
+  <a href="#how-it-works">How it works</a>
+  <a href="#instructors">Instructors</a>
+  <a href="#testimonials">Reviews</a>
+  <hr>
+  <a href="#" class="btn btn-ghost">Log in</a>
+  <a href="#" class="btn btn-primary">Sign up</a>
+</div>
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Page 01 — Welcome</p>
+        <h1 class="hero-title">Your notebook<br> for a <span class="highlight">smarter</span><br> tomorrow.</h1>
+        <p class="hero-sub">28,000+ hands-on courses taught by working professionals. Learn on your schedule, keep what you build, and get a certificate that actually means something.</p>
+
+        <form class="hero-search" id="heroSearchForm">
+          <input type="text" id="heroSearchInput" placeholder="What do you want to learn today?">
+          <button type="submit">Find a course</button>
+        </form>
+
+        <div class="hero-tags">
+          <span>Try:</span>
+          <button class="tag-chip" data-tag="Python">Python</button>
+          <button class="tag-chip" data-tag="UI/UX">UI/UX</button>
+          <button class="tag-chip" data-tag="Excel">Excel</button>
+          <button class="tag-chip" data-tag="Public Speaking">Public Speaking</button>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="stack-card card-back"></div>
+        <div class="stack-card card-mid"></div>
+        <div class="stack-card card-front">
+          <div class="mini-header">
+            <span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span>
+          </div>
+          <p class="mini-label">/ now playing</p>
+          <h3>UX Research Foundations</h3>
+          <div class="progress-ring-wrap">
+            <svg class="progress-ring" width="92" height="92" viewBox="0 0 92 92">
+              <circle cx="46" cy="46" r="40" class="ring-bg"/>
+              <circle cx="46" cy="46" r="40" class="ring-fg" id="ringFg"/>
+            </svg>
+            <span class="ring-text" id="ringText">0%</span>
+          </div>
+          <p class="mini-caption">Lesson 6 of 14 · Interview scripts</p>
+        </div>
+        <span class="sticky-note">“Finally finishing<br>what I started.” – Priya</span>
+      </div>
+    </div>
+
+    <div class="stat-strip" id="statStrip">
+      <div class="stat" data-target="28400"><span class="stat-num" data-suffix="+">0</span><span class="stat-label">Courses</span></div>
+      <div class="stat" data-target="1900000"><span class="stat-num" data-suffix="+">0</span><span class="stat-label">Students</span></div>
+      <div class="stat" data-target="412"><span class="stat-num" data-suffix="">0</span><span class="stat-label">Expert instructors</span></div>
+      <div class="stat" data-target="97"><span class="stat-num" data-suffix="%">0</span><span class="stat-label">Would recommend</span></div>
+    </div>
+  </section>
+
+  <!-- ============ CATEGORY TABS ============ -->
+  <section class="categories" id="categories">
+    <div class="container">
+      <p class="eyebrow">Page 02 — Subjects</p>
+      <h2 class="section-title">Pick a tab, any tab.</h2>
+
+      <div class="tab-row" id="categoryTabs">
+        <button class="tab active" data-category="all">All</button>
+        <button class="tab" data-category="Development">💻 Development</button>
+        <button class="tab" data-category="Design">🎨 Design</button>
+        <button class="tab" data-category="Business">📈 Business</button>
+        <button class="tab" data-category="Data">📊 Data Science</button>
+        <button class="tab" data-category="Marketing">📣 Marketing</button>
+        <button class="tab" data-category="Personal">🧘 Personal Growth</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COURSES ============ -->
+  <section class="courses" id="courses">
+    <div class="container">
+      <div class="courses-head">
+        <h2 class="section-title">Currently top of the class</h2>
+        <div class="sort-row">
+          <label for="sortSelect">Sort by</label>
+          <select id="sortSelect">
+            <option value="popular">Most popular</option>
+            <option value="rating">Highest rated</option>
+            <option value="priceLow">Price: low to high</option>
+            <option value="priceHigh">Price: high to low</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="course-grid" id="courseGrid"><!-- injected by JS --></div>
+
+      <div class="load-more-wrap">
+        <button class="btn btn-outline" id="loadMoreBtn">Show more courses</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="container">
+      <p class="eyebrow">Page 03 — The Method</p>
+      <h2 class="section-title light">Three margins, one habit.</h2>
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-tab">Margin A</span>
+          <h3>Pick your subject</h3>
+          <p>Browse by tab like a real binder — Development, Design, Business and more. No algorithm guessing for you.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-tab">Margin B</span>
+          <h3>Learn in short sprints</h3>
+          <p>Bite-sized video lessons, downloadable worksheets, and quizzes that check understanding, not just attendance.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-tab">Margin C</span>
+          <h3>Build something real</h3>
+          <p>Every path ends in a project you can show off — and a certificate with a verifiable link.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INSTRUCTORS ============ -->
+  <section class="instructors" id="instructors">
+    <div class="container">
+      <p class="eyebrow">Page 04 — The Faculty</p>
+      <h2 class="section-title">Taught by people who still do the work.</h2>
+      <div class="instructor-row" id="instructorRow"><!-- injected by JS --></div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <p class="eyebrow">Page 05 — Marginalia</p>
+      <h2 class="section-title">Notes left by students</h2>
+
+      <div class="testimonial-slider">
+        <button class="slider-btn prev" id="testimonialPrev" aria-label="Previous review">‹</button>
+        <div class="testimonial-track" id="testimonialTrack"><!-- injected by JS --></div>
+        <button class="slider-btn next" id="testimonialNext" aria-label="Next review">›</button>
+      </div>
+      <div class="slider-dots" id="testimonialDots"></div>
+    </div>
+  </section>
+
+  <!-- ============ NEWSLETTER / CTA ============ -->
+  <section class="cta-band">
+    <div class="container cta-inner">
+      <div>
+        <h2>Dog-ear this page.</h2>
+        <p>Get one genuinely useful email a week: new courses, free workshops, and a discount code you'll actually use.</p>
+      </div>
+      <form class="newsletter-form" id="newsletterForm">
+        <input type="email" id="newsletterEmail" placeholder="you@example.com" required>
+        <button type="submit" class="btn btn-primary">Subscribe</button>
+      </form>
+      <p class="form-msg" id="newsletterMsg"></p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ COURSE DETAIL MODAL ============ -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" id="courseModal" role="dialog" aria-modal="true">
+    <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+    <div class="modal-body" id="modalBody"><!-- injected by JS --></div>
+  </div>
+</div>
+
+<!-- ============ TOAST ============ -->
+<div class="toast" id="toast"></div>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <span class="logo-mark">edu<span class="logo-accent">ON</span>web</span>
+      <p>Learning, ruled and tabbed like the notebook you wish you'd kept.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <a href="#courses">All courses</a>
+      <a href="#categories">Subjects</a>
+      <a href="#instructors">Become an instructor</a>
+      <a href="#">Gift cards</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About us</a>
+      <a href="#">Careers</a>
+      <a href="#">Press</a>
+      <a href="#">Blog</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="#">Help center</a>
+      <a href="#">Terms</a>
+      <a href="#">Privacy</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© <span id="year"></span> eduONweb. Built for the curious.</p>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+<script src="eduONweb.js"></script>
+</body>
+</html>
